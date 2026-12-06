@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>NEXORA AI | Owner Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 410px;
+      padding: 38px 30px;
+      background: #111;
+      border: 1px solid #c9a044;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 0 30px #c9a04418;
+    }
+
+    .logo {
+      color: #d6ad50;
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .tagline {
+      color: #999;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #999;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      margin: 9px 0;
+      background: #202020;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 7px;
+      outline: none;
+      font-size: 15px;
+    }
+
+    input:focus {
+      border-color: #d6ad50;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 16px;
+      background: #d6ad50;
+      color: #080808;
+      border: none;
+      border-radius: 7px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #message {
+      min-height: 22px;
+      margin-top: 17px;
+      font-size: 13px;
+      color: #d6ad50;
+    }
+
+    .footer {
+      margin-top: 25px;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <div class="logo">NEXORA AI</div>
+
+    <div class="tagline">
+      THINK SMARTER. CREATE BIGGER.
+    </div>
+
+    <h2>Owner Login</h2>
+
+    <p class="subtitle">
+      Sign in to access the private dashboard.
+    </p>
+
+    <form id="loginForm">
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Owner email address"
+        autocomplete="username"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      >
+
+      <button id="loginButton" type="submit">
+        LOG IN
+      </button>
+
+    </form>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <div class="footer">
+      PRIVATE OWNER ACCESS<br>
+      Public registration is disabled.
+    </div>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL =
+      "https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+    const client = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+    const button = document.getElementById("loginButton");
+
+    async function checkExistingSession() {
+      const { data, error } = await client.auth.getSession();
+
+      if (!error && data.session) {
+        window.location.replace("admin.html");
+      }
+    }
+
+    checkExistingSession();
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      button.disabled = true;
+      message.textContent = "Checking your login...";
+
+      const email =
+        document.getElementById("email").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      try {
+        const { error } = await client.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+        if (error) {
+          message.textContent =
+            "Login failed. Please check your details.";
+
+          button.disabled = false;
+          return;
+        }
+
+        message.textContent = "Login successful. Opening dashboard...";
+
+        window.location.replace("admin.html");
+
+      } catch (error) {
+        message.textContent =
+          "Connection problem. Please try again.";
+
+        button.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
