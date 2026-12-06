@@ -1,230 +1,4098 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>NEXORA AI | Owner Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+* { box-sizing: border-box; }
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: #080808;
-      color: #fff;
-      font-family: Arial, sans-serif;
-    }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
 
-    .card {
-      width: 100%;
-      max-width: 410px;
-      padding: 38px 30px;
-      background: #111;
-      border: 1px solid #c9a044;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 0 30px #c9a04418;
-    }
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
 
-    .logo {
-      color: #d6ad50;
-      font-size: 30px;
-      font-weight: bold;
-      letter-spacing: 4px;
-      margin-bottom: 8px;
-    }
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
 
-    .tagline {
-      color: #999;
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-bottom: 28px;
-    }
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
 
-    h2 {
-      font-size: 21px;
-      margin-bottom: 8px;
-    }
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
 
-    .subtitle {
-      color: #999;
-      font-size: 14px;
-      margin-bottom: 25px;
-    }
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    input {
-      width: 100%;
-      padding: 14px;
-      margin: 9px 0;
-      background: #202020;
-      color: white;
-      border: 1px solid #444;
-      border-radius: 7px;
-      outline: none;
-      font-size: 15px;
-    }
+button:disabled {
+  opacity: .6;
+}
 
-    input:focus {
-      border-color: #d6ad50;
-    }
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
 
-    button {
-      width: 100%;
-      padding: 14px;
-      margin-top: 16px;
-      background: #d6ad50;
-      color: #080808;
-      border: none;
-      border-radius: 7px;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-    }
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
+.hidden {
+  display: none;
+}
 
-    #message {
-      min-height: 22px;
-      margin-top: 17px;
-      font-size: 13px;
-      color: #d6ad50;
-    }
-
-    .footer {
-      margin-top: 25px;
-      color: #777;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-  </style>
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
 </head>
 
 <body>
 
-  <main class="card">
+<main class="card">
 
-    <div class="logo">NEXORA AI</div>
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
 
-    <div class="tagline">
-      THINK SMARTER. CREATE BIGGER.
-    </div>
+<section id="loginSection">
+  <h2>Owner Login</h2>
 
-    <h2>Owner Login</h2>
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
 
-    <p class="subtitle">
-      Sign in to access the private dashboard.
-    </p>
+    <input id="password" type="password"
+      placeholder="Password" required>
 
-    <form id="loginForm">
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
 
-      <input
-        id="email"
-        type="email"
-        placeholder="Owner email address"
-        autocomplete="username"
-        required
-      >
+  <a id="forgotLink">Forgot Password?</a>
+</section>
 
-      <input
-        id="password"
-        type="password"
-        placeholder="Password"
-        autocomplete="current-password"
-        required
-      >
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
 
-      <button id="loginButton" type="submit">
-        LOG IN
-      </button>
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
 
-    </form>
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
 
-    <p id="message" role="status" aria-live="polite"></p>
+  <a id="backLink">← Back to Login</a>
+</section>
 
-    <div class="footer">
-      PRIVATE OWNER ACCESS<br>
-      Public registration is disabled.
-    </div>
+<p id="message" role="status" aria-live="polite"></p>
 
-  </main>
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</main>
 
-  <script>
-    const SUPABASE_URL =
-      "https://slyhpmolvbsqcrbyplzc.supabase.co";
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
 
-    const client = supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
 
-    const form = document.getElementById("loginForm");
-    const message = document.getElementById("message");
-    const button = document.getElementById("loginButton");
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
-    async function checkExistingSession() {
-      const { data, error } = await client.auth.getSession();
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
 
-      if (!error && data.session) {
-        window.location.replace("admin.html");
-      }
-    }
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
 
-    checkExistingSession();
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
 
-    form.addEventListener("submit", async function(event) {
-      event.preventDefault();
+async function checkSession() {
+  const { data } = await client.auth.getSession();
 
-      button.disabled = true;
-      message.textContent = "Checking your login...";
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
 
-      const email =
-        document.getElementById("email").value.trim();
+checkSession();
 
-      const password =
-        document.getElementById("password").value;
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-      try {
-        const { error } = await client.auth.signInWithPassword({
-          email: email,
-          password: password
-        });
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
 
-        if (error) {
-          message.textContent =
-            "Login failed. Please check your details.";
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-          button.disabled = false;
-          return;
-        }
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
 
-        message.textContent = "Login successful. Opening dashboard...";
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
 
-        window.location.replace("admin.html");
+  window.location.replace("admin.html");
+});
 
-      } catch (error) {
-        message.textContent =
-          "Connection problem. Please try again.";
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-        button.disabled = false;
-      }
-    });
-  </script>
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA AI | Owner Login</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 35px;
+  background: #111;
+  border: 1px solid #c9a044;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  color: #999;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #202020;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 7px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 14px;
+  background: #d6ad50;
+  color: #080808;
+  border: none;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+}
+
+a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #d6ad50;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#message {
+  color: #d6ad50;
+  font-size: 13px;
+  min-height: 25px;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer {
+  color: #777;
+  font-size: 12px;
+  margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="logo">NEXORA AI</div>
+<p class="subtitle">THINK SMARTER. CREATE BIGGER.</p>
+
+<section id="loginSection">
+  <h2>Owner Login</h2>
+
+  <form id="loginForm">
+    <input id="email" type="email"
+      placeholder="Owner email" required>
+
+    <input id="password" type="password"
+      placeholder="Password" required>
+
+    <button id="loginButton" type="submit">
+      LOG IN
+    </button>
+  </form>
+
+  <a id="forgotLink">Forgot Password?</a>
+</section>
+
+<section id="forgotSection" class="hidden">
+  <h2>Reset Password</h2>
+  <p class="subtitle">
+    Enter your owner's email to receive a recovery link.
+  </p>
+
+  <form id="forgotForm">
+    <input id="recoveryEmail" type="email"
+      placeholder="Owner email address" required>
+
+    <button id="resetButton" type="submit">
+      SEND RESET EMAIL
+    </button>
+  </form>
+
+  <a id="backLink">← Back to Login</a>
+</section>
+
+<p id="message" role="status" aria-live="polite"></p>
+
+<div class="footer">
+  PRIVATE OWNER ACCESS · REGISTRATION DISABLED
+</div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+"https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+"sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const loginSection = document.getElementById("loginSection");
+const forgotSection = document.getElementById("forgotSection");
+const message = document.getElementById("message");
+
+document.getElementById("forgotLink").onclick = () => {
+  loginSection.classList.add("hidden");
+  forgotSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+document.getElementById("backLink").onclick = () => {
+  forgotSection.classList.add("hidden");
+  loginSection.classList.remove("hidden");
+  message.textContent = "";
+};
+
+async function checkSession() {
+  const { data } = await client.auth.getSession();
+
+  if (data.session) {
+    window.location.replace("admin.html");
+  }
+}
+
+checkSession();
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  message.textContent = "Checking login...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { error } = await client.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Login failed. Check your details.";
+    button.disabled = false;
+    return;
+  }
+
+  window.location.replace("admin.html");
+});
+
+document.getElementById("forgotForm")
+.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById("resetButton");
+  button.disabled = true;
+  message.textContent = "Sending recovery email...";
+
+  const email =
+    document.getElementById("recoveryEmail").value.trim();
+
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo:
+      "https://nexora-aitech.github.io/nexora-ai-website/reset-password.html"
+  });
+
+  if (error) {
+    message.textContent =
+      "Could not send email. Please check the settings and try again.";
+  } else {
+    message.textContent =
+      "If the account is eligible, a recovery email will be sent.";
+  }
+
+  button.disabled = false;
+});
+</script>
 
 </body>
 </html>
