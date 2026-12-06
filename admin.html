@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>NEXORA AI | Owner Dashboard</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #9d792d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #d6ad50;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+button {
+  background: #d6ad50;
+  color: #111;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.welcome {
+  padding: 30px;
+  background: #141414;
+  border: 1px solid #9d792d;
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+
+h1, h2 { color: #d6ad50; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #141414;
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #d6ad50;
+  text-decoration: none;
+}
+
+.card p { color: #aaa; line-height: 1.6; }
+
+.badge {
+  display: inline-block;
+  color: #d6ad50;
+  border: 1px solid #9d792d;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+#status {
+  color: #d6ad50;
+  text-align: center;
+  margin-top: 30px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">NEXORA AI</div>
+  <button id="logoutButton">LOG OUT</button>
+</header>
+
+<main>
+
+  <section class="welcome">
+    <span class="badge">PRIVATE OWNER AREA</span>
+    <h1>Welcome to NEXORA AI</h1>
+    <p>Your owner dashboard is ready.</p>
+    <p>Think Smarter. Create Bigger.</p>
+  </section>
+
+  <h2>Dashboard Overview</h2>
+
+  <section class="grid">
+
+    <div class="card">
+      <h3>🌐 Main Website</h3>
+      <p>Visit your NEXORA AI website.</p>
+      <a href="https://nexora-aitech.github.io/nexora-ai-website/"
+         target="_blank" rel="noopener">
+        Open Website →
+      </a>
+    </div>
+
+    <div class="card">
+      <h3>💬 AI Chat Dashboard</h3>
+      <p>Open your current chat dashboard prototype.</p>
+      <a href="chat.html">Open Chat Dashboard →</a>
+    </div>
+
+    <div class="card">
+      <h3>🔐 Account Security</h3>
+      <p>Your dashboard checks your Supabase login session.</p>
+      <span class="badge">SESSION CHECK ENABLED</span>
+    </div>
+
+    <div class="card">
+      <h3>🚀 Project Status</h3>
+      <p>NEXORA AI is an early-stage technology project.</p>
+      <span class="badge">IN DEVELOPMENT</span>
+    </div>
+
+  </section>
+
+  <p id="status">Checking your account...</p>
+
+</main>
+
+<footer>
+  NEXORA AI © 2026 · THINK SMARTER. CREATE BIGGER.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL =
+  "https://slyhpmolvbsqcrbyplzc.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_mvzTNA0jCr8LAL51tEhpmQ_YYHKsstY";
+
+const client = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+const status = document.getElementById("status");
+
+async function verifySession() {
+  const { data, error } = await client.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  status.textContent = "Signed in successfully.";
+}
+
+verifySession();
+
+document.getElementById("logoutButton")
+  .addEventListener("click", async () => {
+
+    const button = document.getElementById("logoutButton");
+    button.disabled = true;
+    button.textContent = "LOGGING OUT...";
+
+    const { error } = await client.auth.signOut();
+
+    if (error) {
+      status.textContent = "Logout failed. Please try again.";
+      button.disabled = false;
+      button.textContent = "LOG OUT";
+      return;
+    }
+
+    window.location.replace("login.html");
+  });
+</script>
+
+</body>
+</html>
